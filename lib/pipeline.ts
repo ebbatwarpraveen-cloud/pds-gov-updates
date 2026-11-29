@@ -5,6 +5,7 @@ import { cfg, env, NOT_MENTIONED } from './config.js';
 import { one, q } from './db.js';
 import { findNewCandidates, type Candidate } from './detect.js';
 import { extractNotification, type FieldName } from './extract.js';
+import { loadAttachments } from './attachments.js';
 import { fetchPage } from './fetcher.js';
 import { log } from './log.js';
 import { deptTag, fullAlertText, type NotificationRow } from './messages.js';
@@ -77,16 +78,49 @@ interface Analysis {
 /** Firecrawl (paid credits) is used only for the few sources listed in FIRECRAWL_SOURCES, e.g. tg-tgpsc-main. */
 const useFirecrawl = (source: { id: string }) => env('FIRECRAWL_SOURCES').split(',').map((x) => x.trim()).filter(Boolean).includes(source.id);
 
+const hasVal = (v?: string) => !!v && v !== NOT_MENTIONED;
+
+/** Key facts are missing: the real details are probably inside an attached notification / bulletin. */
+function needsMoreDetail(ex: NonNullable<Analysis['extracted']>): boolean {
+  const f = ex.fields;
+  if (ex.event_type === 'other') return false;
+  const noDates = !hasVal(f.last_date) && !hasVal(f.application_start) && !hasVal(f.exam_date);
+  const jobWithoutBasics = ex.event_type === 'new_recruitment' && !hasVal(f.vacancies) && !hasVal(f.qualification);
+  return noDates || jobWithoutBasics;
+}
+
 async function analyze(url: string, source: SourceRow, linkText: string): Promise<Analysis> {
-  const page = await fetchPage(url, { firecrawl: useFirecrawl(source) });
+  let page = await fetchPage(url, { firecrawl: useFirecrawl(source) });
   if (!page.ok) return { ok: false, error: `Could not open official page: ${page.error}` };
-  let extracted;
+  let attached: string[] = [];
+  // a short landing page only points to the real document: read the attached bulletin / notification too
+  if (!page.isPdf && page.text.length < 4000) {
+    const att = await loadAttachments(page);
+    if (att.text) {
+      page = { ...page, text: page.text + att.text, links: [...page.links, ...att.links] };
+      attached = att.used;
+    }
+  }
+  const run = async () => {
+    const extracted = await extractNotification({ sourceName: source.name, department: source.department, linkText, pageUrl: url, text: page.text, links: page.links });
+    return verifyExtraction({ extracted, officialUrl: url, sourceUrl: source.url, fetchedVia: page.via, pageText: page.text, pageLinks: page.links, linkText });
+  };
+  let v;
   try {
-    extracted = await extractNotification({ sourceName: source.name, department: source.department, linkText, pageUrl: url, text: page.text, links: page.links });
+    v = await run();
+    // still thin? one more try with the attached documents
+    if (!attached.length && v.report.verdict === 'pass' && needsMoreDetail(v.extracted)) {
+      const att = await loadAttachments(page);
+      if (att.text) {
+        page = { ...page, text: page.text + att.text, links: [...page.links, ...att.links] };
+        attached = att.used;
+        v = await run();
+      }
+    }
   } catch (e) {
     return { ok: false, error: `AI extraction failed: ${e instanceof Error ? e.message : e}` };
   }
-  const v = verifyExtraction({ extracted, officialUrl: url, sourceUrl: source.url, fetchedVia: page.via, pageText: page.text, pageLinks: page.links, linkText });
+  (v.report as any).attachments = attached;
   return { ok: true, report: v.report, extracted: v.extracted, excerpt: page.text.slice(0, 4000) };
 }
 

@@ -143,12 +143,12 @@ async function viaJina(url: string): Promise<Page> {
 }
 
 /** Fetch a page or PDF. Direct first (free), relaxed TLS for official sites with broken certificates, Firecrawl as last fallback. */
-export async function fetchPage(url: string, opts: { firecrawl?: boolean } = {}): Promise<Page> {
+export async function fetchPage(url: string, opts: { firecrawl?: boolean; fast?: boolean } = {}): Promise<Page> {
   let directErr = '';
   let relaxed = false;
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
-      const res = await fetchWithRetry(url, 2, 15_000, relaxed);
+      const res = await fetchWithRetry(url, opts.fast ? 1 : 2, opts.fast ? 9_000 : 15_000, relaxed);
       const ct = res.headers.get('content-type') || '';
       const isPdf = /pdf/i.test(ct) || /\.pdf(\?|$)/i.test(url);
       const via = relaxed ? 'direct-relaxed-tls' : 'direct';
@@ -160,7 +160,8 @@ export async function fetchPage(url: string, opts: { firecrawl?: boolean } = {})
         } else {
           const html = await res.text();
           const { text, links } = parseHtml(html, res.url || url);
-          if (links.length >= 3 || text.length > 400) {
+          // short landing pages (e.g. 'Application form live!') are real pages; only blank JavaScript shells count as empty
+          if (links.length >= 3 || text.length > 400 || (text.length > 100 && links.length >= 1)) {
             return { ok: true, url, status: res.status, via, contentType: ct, isPdf: false, text, links };
           }
           directErr = `Page looks empty (JavaScript-only?) [${html.length} bytes, ${links.length} links]`;
@@ -178,6 +179,7 @@ export async function fetchPage(url: string, opts: { firecrawl?: boolean } = {})
       break;
     }
   }
+  if (opts.fast) return { ok: false, url, status: 0, via: 'direct', contentType: '', isPdf: false, text: '', links: [], error: directErr };
   if (/looks empty/i.test(directErr) && env('JINA_FALLBACK') !== 'off') {
     try {
       const p = await viaJina(url);

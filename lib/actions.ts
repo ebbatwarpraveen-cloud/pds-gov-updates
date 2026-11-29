@@ -61,7 +61,7 @@ async function latestPoster(notificationId: number) {
 }
 
 export async function makePoster(n: NotificationRow): Promise<{ id: number; caption: string; png: Buffer }> {
-  const png = await renderPoster({ headline_te: n.data.headline_te ?? '', fields: n.data.fields as Record<FieldName, string>, isUpdate: n.is_update, changed: n.data.changed });
+  const png = await renderPoster({ headline_te: n.data.headline_te ?? '', fields: n.data.fields as Record<FieldName, string>, isUpdate: n.is_update, changed: n.data.changed, event: n.data.event, kind: n.data.kind, titleTe: n.data.topic_title_te });
   const caption = buildCaption(n);
   const prev = await latestPoster(n.id);
   const r = await q<{ id: number }>('INSERT INTO posters(notification_id, version, png, caption) VALUES ($1,$2,$3,$4) RETURNING id', [n.id, (prev?.version ?? 0) + 1, png, caption]);

@@ -204,6 +204,7 @@ export function shortAlertText(n: NotificationRow): string {
     else if (has(f.last_date)) lines.push(`📅 చివరి తేదీ: ${truncate(f.last_date, 40)}`);
     else if (has(f.application_start)) lines.push(`📅 ప్రారంభం: ${truncate(f.application_start, 40)}`);
     if (kind === 'exam' && has(f.exam_date)) lines.push(`📝 పరీక్ష: ${truncate(f.exam_date, 50)}`);
+    if (!has(f.last_date) && !has(f.application_start)) lines.push('⚠️ తేదీలు స్పష్టంగా లేవు – అధికారిక పేజీ చూడండి');
   } else if (ev === 'extension') {
     const newDate = has(f.last_date) ? f.last_date : has(f.deadline_extension) ? f.deadline_extension : has(f.revised_dates) ? f.revised_dates : '';
     if (newDate) lines.push(`📅 కొత్త చివరి తేదీ: ${truncate(newDate, 40)}${d.old_last_date ? ` (పాతది: ${truncate(d.old_last_date, 30)})` : ''}`);

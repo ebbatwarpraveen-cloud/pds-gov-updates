@@ -29,6 +29,20 @@ export interface PosterInput {
   fields: Record<FieldName, string>;
   isUpdate?: boolean;
   changed?: string[];
+  event?: 'new' | 'extension' | 'hall_ticket';
+  kind?: 'job' | 'scheme' | 'exam';
+  /** Telugu name of the recruitment / scheme (stable across the 3 alerts); falls back to headline_te */
+  titleTe?: string;
+}
+
+/** Red label at the top of the poster. */
+export function posterTag(inp: PosterInput): string {
+  if (inp.event === 'extension' || (!inp.event && inp.isUpdate)) return 'DEADLINE EXTENDED • గడువు పొడిగింపు';
+  if (inp.event === 'hall_ticket') return 'HALL TICKET RELEASED • హాల్ టికెట్లు విడుదల';
+  if (inp.kind === 'exam') return 'EXAM / ADMISSION • పరీక్ష ప్రకటన';
+  if (inp.kind === 'scheme') return 'NEW SCHEME • కొత్త పథకం';
+  if (inp.kind === 'job') return 'NEW GOVERNMENT JOB • కొత్త ఉద్యోగ ప్రకటన';
+  return 'NEW GOVERNMENT UPDATE • కొత్త ప్రకటన';
 }
 
 /** Only these fields can ever reach the public poster. Application / notification links are NOT among them. */
@@ -147,7 +161,7 @@ function draw(ctx: SKRSContext2D, inp: PosterInput, logo: Image | null): string[
   ctx.fillRect(0, hdrH, W, 8);
 
   // tag pill
-  const tag = inp.isUpdate ? 'UPDATED NOTIFICATION • నవీకరణ' : 'NEW GOVERNMENT UPDATE • కొత్త ప్రకటన';
+  const tag = posterTag(inp);
   const tagO: TextOpts = { size: 28, fill: '#fff', bold: true, align: 'center' };
   const tagW = Math.min(960, measure(tag, tagO) + 70);
   ctx.fillStyle = '#D62839';
@@ -157,7 +171,7 @@ function draw(ctx: SKRSContext2D, inp: PosterInput, logo: Image | null): string[
 
   // headline
   let y = hdrH + 142;
-  const headTe = clean(inp.headline_te || '');
+  const headTe = clean(inp.titleTe || inp.headline_te || '');
   if (headTe) {
     for (const ln of wrap(headTe, { size: 46, fill: '', bold: true }, 960, 2)) {
       T(60, y, ln, { size: 46, fill: '#0B2A5B', bold: true });
@@ -241,6 +255,32 @@ function draw(ctx: SKRSContext2D, inp: PosterInput, logo: Image | null): string[
       ctx.stroke();
       T(84, y + 36, 'Important • ముఖ్య సూచనలు', { size: 23, fill: '#B25800', bold: true });
       lines.forEach((ln, li) => T(84, y + 72 + li * 32, ln, { size: 25, fill: '#333' }));
+      y += hgt + 12;
+    }
+  }
+
+  // when there is little information, fill the free space with what PDS does for the applicant
+  const free = 1186 - y;
+  if (free >= 190) {
+    const boxH = Math.min(free - 14, 330);
+    const boxY = y + Math.floor((free - boxH) / 2);
+    ctx.fillStyle = '#FFF0D6';
+    rr(ctx, 60, boxY, 960, boxH, 18);
+    ctx.fill();
+    ctx.strokeStyle = '#F28C28';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    const lines = ['ఆన్‌లైన్ దరఖాస్తు సహాయం', 'ఫోటో • సంతకం • డాక్యుమెంట్ల తనిఖీ', 'ఫీజు చెల్లింపు • ప్రింట్ అవుట్'];
+    const compact = boxH < 235;
+    const lh = compact ? 36 : 50;
+    const titleGap = compact ? 52 : 66;
+    const blockH = 36 + titleGap + (lines.length - 1) * lh;
+    let ty = boxY + Math.max(compact ? 36 : 46, Math.floor((boxH - blockH) / 2) + 30);
+    T(W / 2, ty, 'మేము సహాయం చేస్తాము • We help you apply', { size: compact ? 28 : 31, fill: '#B25800', bold: true, align: 'center' });
+    ty += titleGap;
+    for (const l of lines) {
+      T(W / 2, ty, '• ' + l, { size: compact ? 26 : 30, fill: '#222', align: 'center' });
+      ty += lh;
     }
   }
 
