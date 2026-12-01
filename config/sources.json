@@ -886,6 +886,478 @@
       "name": "South Central Railway",
       "url": "https://scr.indianrailways.gov.in/",
       "priority": 1
+    },
+    {
+      "id": "tg-forests",
+      "government": "Telangana",
+      "department": "Telangana Forest Department",
+      "name": "Telangana Forests",
+      "url": "https://forests.telangana.gov.in/",
+      "priority": 1
+    },
+    {
+      "id": "tg-nhm",
+      "government": "Telangana",
+      "department": "Telangana Health / NHM",
+      "name": "NHM Telangana",
+      "url": "https://nhm.telangana.gov.in/",
+      "priority": 1
+    },
+    {
+      "id": "tg-panchayat",
+      "government": "Telangana",
+      "department": "Telangana Panchayat Raj",
+      "name": "Panchayat Raj Telangana",
+      "url": "https://epanchayat.telangana.gov.in/",
+      "priority": 2
+    },
+    {
+      "id": "tg-serp",
+      "government": "Telangana",
+      "department": "Telangana Rural Development",
+      "name": "SERP Telangana",
+      "url": "https://serp.telangana.gov.in/",
+      "priority": 2
+    },
+    {
+      "id": "tg-horticulture",
+      "government": "Telangana",
+      "department": "Telangana Horticulture",
+      "name": "Horticulture Telangana",
+      "url": "https://horticulture.telangana.gov.in/",
+      "priority": 2
+    },
+    {
+      "id": "tg-ahddf",
+      "government": "Telangana",
+      "department": "Animal Husbandry & Fisheries",
+      "name": "Animal Husbandry Fisheries Telangana",
+      "url": "https://ahddf.telangana.gov.in/",
+      "priority": 2
+    },
+    {
+      "id": "tg-labour",
+      "government": "Telangana",
+      "department": "Telangana Labour",
+      "name": "Labour Telangana",
+      "url": "https://labour.telangana.gov.in/",
+      "priority": 2
+    },
+    {
+      "id": "tg-bhubharati",
+      "government": "Telangana",
+      "department": "Telangana Revenue / Land",
+      "name": "Bhu Bharati",
+      "url": "https://bhubharati.telangana.gov.in/",
+      "priority": 1
+    },
+    {
+      "id": "tg-birthdeath",
+      "government": "Telangana",
+      "department": "Telangana Birth & Death Registration",
+      "name": "Birth Death Registration Telangana",
+      "url": "https://ubdmis.telangana.gov.in/",
+      "priority": 3
+    },
+    {
+      "id": "tg-egazette",
+      "government": "Telangana",
+      "department": "Telangana eGazette",
+      "name": "Telangana eGazette",
+      "url": "https://tggazette.cgg.gov.in/",
+      "priority": 3
+    },
+    {
+      "id": "tg-sadarem",
+      "government": "Telangana",
+      "department": "Telangana Disability services",
+      "name": "SADAREM Telangana",
+      "url": "https://sadarem.telangana.gov.in/",
+      "priority": 3
+    },
+    {
+      "id": "tg-sports-school",
+      "government": "Telangana",
+      "department": "Telangana Sports School",
+      "name": "Telangana Sports School",
+      "url": "https://tgss.telangana.gov.in/",
+      "priority": 3
+    },
+    {
+      "id": "tg-tgbpass",
+      "government": "Telangana",
+      "department": "Telangana TS-bPASS",
+      "name": "TS-bPASS",
+      "url": "https://tgbpass.telangana.gov.in/",
+      "priority": 3
+    },
+    {
+      "id": "tg-streenidhi",
+      "government": "Telangana",
+      "department": "Telangana Stree Nidhi",
+      "name": "Stree Nidhi",
+      "url": "https://streenidhi.telangana.gov.in/",
+      "priority": 3
+    },
+    {
+      "id": "tg-task",
+      "government": "Telangana",
+      "department": "Telangana TASK",
+      "name": "TASK",
+      "url": "https://task.telangana.gov.in/",
+      "priority": 3
+    },
+    {
+      "id": "tg-wehub",
+      "government": "Telangana",
+      "department": "Telangana WE Hub",
+      "name": "WE Hub",
+      "url": "https://wehub.telangana.gov.in/",
+      "priority": 3
+    },
+    {
+      "id": "tg-tsat",
+      "government": "Telangana",
+      "department": "Telangana T-SAT",
+      "name": "T-SAT Softnet",
+      "url": "https://softnet.telangana.gov.in/",
+      "priority": 3
+    },
+    {
+      "id": "tg-toss",
+      "government": "Telangana",
+      "department": "Telangana Open School Society",
+      "name": "Telangana Open School",
+      "url": "https://www.telanganaopenschool.org/",
+      "priority": 1
+    },
+    {
+      "id": "in-navodaya",
+      "government": "Central",
+      "department": "Navodaya Vidyalaya Samiti",
+      "name": "Navodaya Admissions",
+      "url": "https://navodaya.gov.in/",
+      "priority": 1
+    },
+    {
+      "id": "in-kvs",
+      "government": "Central",
+      "department": "Kendriya Vidyalaya Sangathan",
+      "name": "KVS",
+      "url": "https://kvsangathan.nic.in/",
+      "priority": 1
+    },
+    {
+      "id": "in-ignou",
+      "government": "Central",
+      "department": "IGNOU",
+      "name": "IGNOU Admissions",
+      "url": "https://www.ignou.ac.in/",
+      "priority": 1
+    },
+    {
+      "id": "tg-braou",
+      "government": "Telangana",
+      "department": "Dr B R Ambedkar Open University",
+      "name": "BRAOU",
+      "url": "https://www.braou.ac.in/",
+      "priority": 1
+    },
+    {
+      "id": "in-clat",
+      "government": "Central",
+      "department": "CLAT Consortium",
+      "name": "CLAT",
+      "url": "https://consortiumofnlus.ac.in/",
+      "priority": 2
+    },
+    {
+      "id": "in-nift",
+      "government": "Central",
+      "department": "NIFT",
+      "name": "NIFT Admissions",
+      "url": "https://www.nift.ac.in/",
+      "priority": 2
+    },
+    {
+      "id": "in-nid",
+      "government": "Central",
+      "department": "NID",
+      "name": "NID Admissions",
+      "url": "https://admissions.nid.edu/",
+      "priority": 2
+    },
+    {
+      "id": "in-jam",
+      "government": "Central",
+      "department": "IIT JAM",
+      "name": "IIT JAM",
+      "url": "https://jam2026.iitb.ac.in/",
+      "priority": 2
+    },
+    {
+      "id": "in-gate",
+      "government": "Central",
+      "department": "GATE",
+      "name": "GATE",
+      "url": "https://gate2026.iisc.ac.in/",
+      "priority": 2
+    },
+    {
+      "id": "in-swayam",
+      "government": "Central",
+      "department": "SWAYAM",
+      "name": "SWAYAM Courses",
+      "url": "https://swayam.gov.in/",
+      "priority": 3
+    },
+    {
+      "id": "in-ndl",
+      "government": "Central",
+      "department": "National Digital Library",
+      "name": "NDLI",
+      "url": "https://ndl.iitkgp.ac.in/",
+      "priority": 3
+    },
+    {
+      "id": "in-fci",
+      "government": "Central",
+      "department": "FCI",
+      "name": "FCI Recruitment",
+      "url": "https://www.fci.gov.in/",
+      "priority": 1
+    },
+    {
+      "id": "in-sbi-careers",
+      "government": "Central",
+      "department": "SBI",
+      "name": "SBI Careers",
+      "url": "https://sbi.co.in/web/careers",
+      "priority": 1
+    },
+    {
+      "id": "in-lic",
+      "government": "Central",
+      "department": "LIC",
+      "name": "LIC Careers",
+      "url": "https://licindia.in/",
+      "priority": 2
+    },
+    {
+      "id": "in-gail",
+      "government": "Central",
+      "department": "GAIL",
+      "name": "GAIL Careers",
+      "url": "https://gailonline.com/",
+      "priority": 2
+    },
+    {
+      "id": "in-ongc",
+      "government": "Central",
+      "department": "ONGC",
+      "name": "ONGC Careers",
+      "url": "https://ongcindia.com/",
+      "priority": 2
+    },
+    {
+      "id": "in-ntpc",
+      "government": "Central",
+      "department": "NTPC",
+      "name": "NTPC Careers",
+      "url": "https://www.ntpc.co.in/",
+      "priority": 2
+    },
+    {
+      "id": "in-bhel",
+      "government": "Central",
+      "department": "BHEL",
+      "name": "BHEL Careers",
+      "url": "https://www.bhel.com/",
+      "priority": 2
+    },
+    {
+      "id": "in-nhpc",
+      "government": "Central",
+      "department": "NHPC",
+      "name": "NHPC Careers",
+      "url": "https://www.nhpcindia.com/",
+      "priority": 2
+    },
+    {
+      "id": "in-nlc",
+      "government": "Central",
+      "department": "NLC India",
+      "name": "NLC Careers",
+      "url": "https://www.nlcindia.in/",
+      "priority": 2
+    },
+    {
+      "id": "in-icmr",
+      "government": "Central",
+      "department": "ICMR",
+      "name": "ICMR Recruitment",
+      "url": "https://www.icmr.gov.in/",
+      "priority": 2
+    },
+    {
+      "id": "in-indianbank",
+      "government": "Central",
+      "department": "Indian Bank",
+      "name": "Indian Bank Careers",
+      "url": "https://www.indianbank.in/career/",
+      "priority": 2
+    },
+    {
+      "id": "in-canara",
+      "government": "Central",
+      "department": "Canara Bank",
+      "name": "Canara Bank Careers",
+      "url": "https://canarabank.com/",
+      "priority": 2
+    },
+    {
+      "id": "in-bob",
+      "government": "Central",
+      "department": "Bank of Baroda",
+      "name": "Bank of Baroda Careers",
+      "url": "https://www.bankofbaroda.in/",
+      "priority": 2
+    },
+    {
+      "id": "in-niacl",
+      "government": "Central",
+      "department": "New India Assurance",
+      "name": "NIACL Careers",
+      "url": "https://www.newindia.co.in/",
+      "priority": 2
+    },
+    {
+      "id": "in-nhb",
+      "government": "Central",
+      "department": "National Horticulture Board",
+      "name": "NHB",
+      "url": "https://nhb.gov.in/",
+      "priority": 3
+    },
+    {
+      "id": "in-enam",
+      "government": "Central",
+      "department": "e-NAM",
+      "name": "e-NAM",
+      "url": "https://www.enam.gov.in/",
+      "priority": 2
+    },
+    {
+      "id": "in-pmfby",
+      "government": "Central",
+      "department": "PM Fasal Bima Yojana",
+      "name": "PMFBY",
+      "url": "https://pmfby.gov.in/",
+      "priority": 1
+    },
+    {
+      "id": "in-pmksy",
+      "government": "Central",
+      "department": "PM Krishi Sinchai Yojana",
+      "name": "PMKSY",
+      "url": "https://pmksy.gov.in/",
+      "priority": 3
+    },
+    {
+      "id": "in-soilhealth",
+      "government": "Central",
+      "department": "Soil Health Card",
+      "name": "Soil Health Card",
+      "url": "https://soilhealth.dac.gov.in/",
+      "priority": 3
+    },
+    {
+      "id": "in-pmmsy",
+      "government": "Central",
+      "department": "PM Matsya Sampada",
+      "name": "PMMSY",
+      "url": "https://pmmsy.dof.gov.in/",
+      "priority": 3
+    },
+    {
+      "id": "in-dahd",
+      "government": "Central",
+      "department": "Animal Husbandry Department",
+      "name": "DAHD",
+      "url": "https://dahd.gov.in/",
+      "priority": 3
+    },
+    {
+      "id": "in-nsap",
+      "government": "Central",
+      "department": "National Social Assistance Programme",
+      "name": "NSAP Pensions",
+      "url": "https://nsap.nic.in/",
+      "priority": 2
+    },
+    {
+      "id": "in-umang",
+      "government": "Central",
+      "department": "UMANG",
+      "name": "UMANG Services",
+      "url": "https://web.umang.gov.in/",
+      "priority": 1
+    },
+    {
+      "id": "in-passport",
+      "government": "Central",
+      "department": "Passport Seva",
+      "name": "Passport Seva",
+      "url": "https://www.passportindia.gov.in/",
+      "priority": 1
+    },
+    {
+      "id": "in-voters",
+      "government": "Central",
+      "department": "Election Commission",
+      "name": "Voter Services",
+      "url": "https://voters.eci.gov.in/",
+      "priority": 1
+    },
+    {
+      "id": "in-consumer",
+      "government": "Central",
+      "department": "National Consumer Helpline",
+      "name": "Consumer Helpline",
+      "url": "https://consumerhelpline.gov.in/",
+      "priority": 3
+    },
+    {
+      "id": "in-ecourts",
+      "government": "Central",
+      "department": "eCourts",
+      "name": "eCourts Services",
+      "url": "https://ecourts.gov.in/",
+      "priority": 3
+    },
+    {
+      "id": "in-inspire",
+      "government": "Central",
+      "department": "INSPIRE",
+      "name": "INSPIRE Scholarship",
+      "url": "https://www.inspire.gov.in/",
+      "priority": 3
+    },
+    {
+      "id": "in-ffe",
+      "government": "Central",
+      "department": "Foundation for Excellence",
+      "name": "FFE Scholarships",
+      "url": "https://ffe.org/",
+      "priority": 3
+    },
+    {
+      "id": "in-skillindia",
+      "government": "Central",
+      "department": "Skill India",
+      "name": "Skill India",
+      "url": "https://www.skillindia.gov.in/",
+      "priority": 3
     }
   ]
 }
